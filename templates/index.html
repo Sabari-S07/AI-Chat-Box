@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered hospital information assistant">
+  <title>{{ hospital_name }} | AI Healthcare Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✚</div><div><strong>CarePoint</strong><small>HEALTHCARE ASSISTANT</small></div></div>
+      <div class="side-card">
+        <span class="eyebrow">YOUR VIRTUAL ASSISTANT</span>
+        <h2>How can we help you today?</h2>
+        <p>Get quick information about hospital services, appointments and facilities.</p>
+      </div>
+      <div class="side-links">
+        <span class="eyebrow">QUICK TOPICS</span>
+        <button class="topic" data-question="Which hospital departments are available?">▦ &nbsp; Departments</button>
+        <button class="topic" data-question="How can I book an appointment?">▣ &nbsp; Appointments</button>
+        <button class="topic" data-question="What are the hospital timings?">◷ &nbsp; Hospital timings</button>
+        <button class="topic" data-question="What laboratory services are available?">⌕ &nbsp; Lab services</button>
+        <button class="topic" data-question="Tell me about insurance and billing.">▤ &nbsp; Insurance & billing</button>
+      </div>
+      <div class="sidebar-footer">General information only · Not a medical diagnosis</div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="topbar">
+        <div class="assistant-avatar">✚</div>
+        <div class="topbar-text"><strong>Healthcare Information Bot</strong><span><i class="online-dot"></i> <span id="status">Checking connection…</span></span></div>
+        <span class="secure-label">● &nbsp; DEMO</span>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="welcome-symbol">✚</div>
+        <span class="eyebrow">WELCOME TO {{ hospital_name|upper }}</span>
+        <h1>Care information,<br><em>made simple.</em></h1>
+        <p>Ask me about departments, doctors, appointments, hospital timings, tests, pharmacy, health packages and billing.</p>
+        <div class="suggestions">
+          <button data-question="Which departments are available?"><b>▦</b><span>Hospital departments<small>Explore our services</small></span>↗</button>
+          <button data-question="How do I book an appointment?"><b>▣</b><span>Book an appointment<small>Learn the procedure</small></span>↗</button>
+          <button data-question="What are the laboratory services?"><b>⌕</b><span>Lab & diagnostics<small>Tests and scans</small></span>↗</button>
+          <button data-question="Tell me about health check-up packages."><b>♡</b><span>Health packages<small>Preventive check-ups</small></span>↗</button>
+        </div>
+      </section>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+      <div class="typing hidden" id="typing"><span></span><span></span><span></span> Assistant is thinking</div>
+
+      <footer class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <input id="message-input" type="text" maxlength="1000" autocomplete="off" placeholder="Ask a question about hospital services…" aria-label="Your message">
+          <button type="submit" id="send-button" aria-label="Send message">➤</button>
+        </form>
+        <p class="disclaimer">For emergencies, contact local emergency services immediately. Do not use this chatbot for diagnosis or treatment.</p>
+      </footer>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
