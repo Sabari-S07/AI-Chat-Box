@@ -3,62 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI-powered hospital information assistant">
-  <title>{{ hospital_name }} | AI Healthcare Assistant</title>
+  <meta name="theme-color" content="#0c766e">
+  <meta name="description" content="CarePoint hospital information assistant">
+  <title>{{ hospital_name }} | CarePoint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main class="app-shell">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-icon">✚</div><div><strong>CarePoint</strong><small>HEALTHCARE ASSISTANT</small></div></div>
-      <div class="side-card">
-        <span class="eyebrow">YOUR VIRTUAL ASSISTANT</span>
-        <h2>How can we help you today?</h2>
-        <p>Get quick information about hospital services, appointments and facilities.</p>
+<main class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">✚</span><span><strong>CarePoint</strong><small>HEALTHCARE ASSISTANT</small></span></a>
+    <div class="side-intro"><span class="eyebrow">HERE TO HELP</span><h2>Healthcare information, made easier.</h2><p>Find your way around hospital services with clear, simple answers.</p></div>
+    <div class="quick-topics"><span class="eyebrow">QUICK TOPICS</span>
+      <button class="topic" data-question="Which hospital departments are available?">▦　Departments</button>
+      <button class="topic" data-question="How can I book an appointment?">▣　Appointments</button>
+      <button class="topic" data-question="What are the hospital timings?">◷　Hospital timings</button>
+      <button class="topic" data-question="What laboratory services are available?">⌕　Lab services</button>
+      <button class="topic" data-question="Tell me about insurance and billing.">▤　Insurance & billing</button>
+      <button class="topic" data-question="Where is the pharmacy and what are its timings?">＋　Pharmacy</button>
+    </div>
+    <div class="side-note">ⓘ CarePoint shares general hospital information. It does not diagnose or replace a healthcare professional.</div>
+    <div class="side-footer">A clearer path to care.</div>
+  </aside>
+  <section class="chat-area">
+    <header class="topbar"><div class="bot-avatar">✚</div><div class="topbar-copy"><strong>CarePoint Assistant</strong><span><i class="status-dot"></i><span id="status">Connecting…</span></span></div>
+      <div class="top-actions"><label for="language-select">Language</label><select id="language-select"><option value="en">English</option><option value="ta">தமிழ்</option></select><button id="clear-button" class="icon-button" type="button" aria-label="Clear chat">↻</button></div>
+    </header>
+    <section class="welcome" id="welcome"><div class="welcome-icon">✚</div><span class="eyebrow">WELCOME TO {{ hospital_name|upper }}</span><h1>How can we<br><em>help you today?</em></h1><p>Ask about hospital departments, doctors, appointments, timings, lab tests, pharmacy, health packages and billing.</p>
+      <div class="suggestions">
+        <button data-question="Which departments are available?"><b>▦</b><span>Departments<small>Explore hospital services</small></span><i>↗</i></button>
+        <button data-question="How do I book an appointment?"><b>▣</b><span>Appointments<small>Understand the process</small></span><i>↗</i></button>
+        <button data-question="What laboratory services are available?"><b>⌕</b><span>Lab & diagnostics<small>Tests and scans</small></span><i>↗</i></button>
+        <button data-question="Tell me about health check-up packages."><b>♡</b><span>Health packages<small>Preventive check-ups</small></span><i>↗</i></button>
       </div>
-      <div class="side-links">
-        <span class="eyebrow">QUICK TOPICS</span>
-        <button class="topic" data-question="Which hospital departments are available?">▦ &nbsp; Departments</button>
-        <button class="topic" data-question="How can I book an appointment?">▣ &nbsp; Appointments</button>
-        <button class="topic" data-question="What are the hospital timings?">◷ &nbsp; Hospital timings</button>
-        <button class="topic" data-question="What laboratory services are available?">⌕ &nbsp; Lab services</button>
-        <button class="topic" data-question="Tell me about insurance and billing.">▤ &nbsp; Insurance & billing</button>
-      </div>
-      <div class="sidebar-footer">General information only · Not a medical diagnosis</div>
-    </aside>
-
-    <section class="chat-panel">
-      <header class="topbar">
-        <div class="assistant-avatar">✚</div>
-        <div class="topbar-text"><strong>Healthcare Information Bot</strong><span><i class="online-dot"></i> <span id="status">Checking connection…</span></span></div>
-        <span class="secure-label">● &nbsp; DEMO</span>
-      </header>
-
-      <section class="welcome" id="welcome">
-        <div class="welcome-symbol">✚</div>
-        <span class="eyebrow">WELCOME TO {{ hospital_name|upper }}</span>
-        <h1>Care information,<br><em>made simple.</em></h1>
-        <p>Ask me about departments, doctors, appointments, hospital timings, tests, pharmacy, health packages and billing.</p>
-        <div class="suggestions">
-          <button data-question="Which departments are available?"><b>▦</b><span>Hospital departments<small>Explore our services</small></span>↗</button>
-          <button data-question="How do I book an appointment?"><b>▣</b><span>Book an appointment<small>Learn the procedure</small></span>↗</button>
-          <button data-question="What are the laboratory services?"><b>⌕</b><span>Lab & diagnostics<small>Tests and scans</small></span>↗</button>
-          <button data-question="Tell me about health check-up packages."><b>♡</b><span>Health packages<small>Preventive check-ups</small></span>↗</button>
-        </div>
-      </section>
-
-      <section class="messages" id="messages" aria-live="polite"></section>
-      <div class="typing hidden" id="typing"><span></span><span></span><span></span> Assistant is thinking</div>
-
-      <footer class="composer-wrap">
-        <form id="chat-form" class="composer">
-          <input id="message-input" type="text" maxlength="1000" autocomplete="off" placeholder="Ask a question about hospital services…" aria-label="Your message">
-          <button type="submit" id="send-button" aria-label="Send message">➤</button>
-        </form>
-        <p class="disclaimer">For emergencies, contact local emergency services immediately. Do not use this chatbot for diagnosis or treatment.</p>
-      </footer>
     </section>
-  </main>
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <section class="messages" id="messages" aria-live="polite" aria-label="Chat messages"></section>
+    <div class="typing hidden" id="typing"><span></span><span></span><span></span> CarePoint is preparing a response…</div>
+    <footer class="composer-wrap"><form id="chat-form" class="composer"><input id="message-input" type="text" maxlength="1000" autocomplete="off" placeholder="Ask about hospital services…" aria-label="Your message"><button id="voice-button" type="button" class="voice-button" aria-label="Voice input">🎙</button><button id="send-button" type="submit" aria-label="Send message">➤</button></form>
+      <div class="footer-row"><span id="voice-status">Enter to send</span><span>Do not share private medical or payment details.</span></div>
+      <p class="disclaimer">For a medical emergency, contact local emergency services immediately. Do not wait for a chatbot response.</p>
+    </footer>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </body>
 </html>
