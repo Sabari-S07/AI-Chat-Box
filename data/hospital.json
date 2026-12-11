@@ -9,37 +9,37 @@
     "General Medicine – general medical consultations"
   ],
   "doctors": [
-    "Cardiology: Dr. A. Kumar – sample schedule, Monday to Friday, 10:00 AM–1:00 PM",
-    "General Medicine: Dr. S. Rao – sample schedule, Monday to Saturday, 9:00 AM–12:00 PM",
-    "Orthopedics: Dr. M. Das – sample schedule, Tuesday and Thursday, 2:00 PM–5:00 PM"
+    "SAMPLE ONLY — Cardiology: Dr. A. Kumar, Monday to Friday, 10:00 AM–1:00 PM",
+    "SAMPLE ONLY — General Medicine: Dr. S. Rao, Monday to Saturday, 9:00 AM–12:00 PM",
+    "SAMPLE ONLY — Orthopedics: Dr. M. Das, Tuesday and Thursday, 2:00 PM–5:00 PM"
   ],
   "appointments": {
-    "online": "Use the hospital's official appointment portal (add your real URL here).",
-    "offline": "Visit the registration/reception counter with the required patient details.",
-    "changes": "For cancellation or rescheduling, contact reception. Availability is subject to confirmation."
+    "online": "Use the hospital's official appointment portal (configure the verified URL).",
+    "offline": "Visit the registration/reception counter and follow the hospital's registration process.",
+    "changes": "For cancellation or rescheduling, contact reception. Availability must be confirmed."
   },
   "timings": {
-    "outpatient_department": "Sample: Monday–Saturday, 9:00 AM–6:00 PM",
-    "visiting_hours": "Sample: 4:00 PM–7:00 PM",
-    "note": "Hours are demonstration data. Confirm holidays and current timings with the hospital."
+    "outpatient_department": "DEMO ONLY: Monday–Saturday, 9:00 AM–6:00 PM",
+    "visiting_hours": "DEMO ONLY: 4:00 PM–7:00 PM",
+    "note": "These are demonstration hours, not verified operating hours. Confirm current timings with the hospital."
   },
   "laboratory": [
     "Common services may include blood and urine tests, depending on the facility.",
-    "Imaging services such as X-ray, ultrasound, CT or MRI must be confirmed with the hospital.",
-    "Ask the laboratory whether fasting or an appointment is required for a specific test."
+    "Imaging such as X-ray, ultrasound, CT or MRI must be confirmed with the hospital.",
+    "Ask the laboratory whether preparation or an appointment is required for a specific test."
   ],
   "pharmacy": {
-    "location": "Sample: Ground floor, near the main reception",
-    "timings": "Sample: 8:00 AM–10:00 PM",
-    "note": "Medicine stock and prescription requirements must be confirmed directly with the pharmacy."
+    "location": "DEMO ONLY: Ground floor, near the main reception",
+    "timings": "DEMO ONLY: 8:00 AM–10:00 PM",
+    "note": "Medicine stock, prescription requirements and current hours must be confirmed directly with the pharmacy."
   },
   "emergency": {
-    "local_emergency_number": "112 in India (verify the correct number for your location)",
-    "hospital_emergency_phone": "NOT CONFIGURED – replace with the verified hospital number"
+    "local_emergency_number": "112 in India; verify the correct number for your location",
+    "hospital_emergency_phone": "NOT CONFIGURED — replace with the verified hospital number"
   },
   "packages": [
-    "Basic wellness check-up – sample package; tests and price must be configured by the hospital.",
-    "Comprehensive health check-up – sample package; eligibility and included tests must be confirmed."
+    "SAMPLE ONLY — Basic wellness check-up; tests and price must be configured by the hospital.",
+    "SAMPLE ONLY — Comprehensive health check-up; eligibility and included tests must be confirmed."
   ],
   "insurance": {
     "accepted_providers": "Not configured. Add the hospital's verified insurer/TPA list.",
